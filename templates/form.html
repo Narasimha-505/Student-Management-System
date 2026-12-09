@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if student else 'Add' }} Student | StudentHub{% endblock %}
+{% block content %}
+<section class="form-card">
+  <a class="back" href="{{ url_for('index') }}">← Back to dashboard</a>
+  <p class="eyebrow">STUDENT INFORMATION</p>
+  <h1>{{ 'Update student' if student else 'Add a student' }}</h1>
+  <p class="sub">Enter the details below. All fields are required.</p>
+  <form method="post" class="student-form">
+    <label>Full name<input name="name" required value="{{ student.name if student else '' }}" placeholder="e.g. Rahul Kumar"></label>
+    <label>Email address<input type="email" name="email" required value="{{ student.email if student else '' }}" placeholder="student@example.com"></label>
+    <label>Course / Department<input name="course" required value="{{ student.course if student else '' }}" placeholder="e.g. Computer Science"></label>
+    <label>Academic year<select name="year" required><option value="">Select year</option>{% for y in ['1st Year','2nd Year','3rd Year','4th Year'] %}<option value="{{ y }}" {% if student and student.year == y %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></label>
+    <button class="primary" type="submit">{{ 'Save Changes' if student else 'Add Student' }}</button>
+  </form>
+</section>
+{% endblock %}

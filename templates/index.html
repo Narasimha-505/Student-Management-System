@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | StudentHub{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">STUDENT RECORDS</p><h1>Manage students<br><span>with confidence.</span></h1><p class="sub">Add, search, update and organize student information in one simple dashboard.</p></div>
+  <div class="hero-badge"><strong>{{ students|length }}</strong><small>Records shown</small></div>
+</section>
+<section class="panel">
+  <div class="panel-head"><div><h2>All Students</h2><p>Student directory and academic details</p></div>
+  <form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Search name, email or course"><button>Search</button></form></div>
+  {% if students %}
+  <div class="table-wrap"><table><thead><tr><th>Student</th><th>Email</th><th>Course</th><th>Year</th><th>Actions</th></tr></thead><tbody>
+  {% for s in students %}<tr><td><strong>{{ s.name }}</strong><small class="mobile-label">ID #{{ s.id }}</small></td><td>{{ s.email }}</td><td>{{ s.course }}</td><td><span class="pill">{{ s.year }}</span></td><td class="actions"><a href="{{ url_for('edit_student', student_id=s.id) }}">Edit</a><form method="post" action="{{ url_for('delete_student', student_id=s.id) }}" onsubmit="return confirm('Delete this student record?')"><button class="delete">Delete</button></form></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty"><div class="empty-icon">＋</div><h3>No student records yet</h3><p>Add your first student to get started.</p><a class="primary" href="{{ url_for('add_student') }}">Add Student</a></div>{% endif %}
+</section>
+{% endblock %}
